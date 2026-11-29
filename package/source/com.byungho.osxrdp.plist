@@ -9,6 +9,11 @@
         <string>/Applications/osxrdp/OSXRDP.app/Contents/MacOS/xrdp</string>
         <string>--nodaemon</string>
     </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>XRDP_GFX_FRAMES_IN_FLIGHT</key>
+        <string>3</string>
+    </dict>
     <key>UserName</key>
     <string>_osxrdp</string>
     <key>GroupName</key>
