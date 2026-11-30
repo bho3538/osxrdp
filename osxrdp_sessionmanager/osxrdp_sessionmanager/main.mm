@@ -9,6 +9,9 @@
 #include "utils.h"
 #include "duprun.h"
 #include <sys/stat.h>
+#include <fcntl.h>
+#include <pwd.h>
+#include <unistd.h>
 
 #import "sessionmanager/sessionmanagerserver.h"
 
@@ -18,7 +21,19 @@ int main(int argc, const char * argv[]) {
     
     // OS 업데이트 시 /Library/Logs 하위의 모든 파일이 사라짐.... 뭐지
     mkdir("/Library/Logs/osxrdp", 0755);
-    
+
+    // xrdp 는 _osxrdp 계정으로 실행되어 로그 폴더에 파일을 만들 수 없으므로 파일을 미리 생성 (지워지더라도...)
+    int xrdpLogFd = open("/Library/Logs/osxrdp/xrdp.log", O_WRONLY | O_CREAT | O_NOFOLLOW | O_CLOEXEC, 0644);
+    if (xrdpLogFd >= 0) {
+        struct passwd* svc = getpwnam("_osxrdp");
+        // 소유자 설정
+        if (svc != NULL) {
+            fchown(xrdpLogFd, svc->pw_uid, svc->pw_gid);
+        }
+        
+        close(xrdpLogFd);
+    }
+
     // initialize log
     int re = dzlog_init(_LOG_CONFIG_PATH, "osxrdp_sessionmanager");
     if (re != 0) {
