@@ -10,13 +10,13 @@
                  /* Set encode parameters from config */
                  encParamExt.bEnableFrameSkip = og->openh264_param[ct].EnableFrameSkip;
                  encParamExt.iTargetBitrate = og->openh264_param[ct].TargetBitrate;
-@@ -205,8 +208,10 @@
+@@ -205,6 +208,10 @@
                  slc->iVideoHeight = encParamExt.iPicHeight;
                  slc->iSpatialBitrate = encParamExt.iTargetBitrate;
                  slc->iMaxSpatialBitrate = encParamExt.iMaxBitrate;
 +
-                 slc->bVideoSignalTypePresent = 1;
-                 slc->bFullRange = 1;
++                slc->bVideoSignalTypePresent = 1;
++                slc->bFullRange = 1;
 +
                  status = ENC_INITIALIZE_EXT(
                               oe->openh264_enc_han, &encParamExt);
