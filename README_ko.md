@@ -26,5 +26,5 @@ macOS 12.4 이상\
 Apple Silicon 및 Intel 맥을 지원합니다.
 
 ## 기타
-osxrdp 는 xrdp v0.10.6.1 버전을 사용합니다. \
+osxrdp 는 xrdp v0.10.7 버전을 사용합니다. \
 (macOS 에서 좋은 H.264 품질을 위해 약간의 인코더 옵션 조정이 있었습니다. 수정사항은 scripts/xrdp_patch.patch 에 있습니다.)
