@@ -28,6 +28,6 @@ macOS 12.4 or higher version.\
 Support Apple Silicon & Intel mac.
 
 ## Etc
-osxrdp is based on xrdp v0.10.6.1. \
+osxrdp is based on xrdp v0.10.7. \
 To improve H.264 video quality on macOS, I made a few adjustments to the encoder settings. The corresponding changes can be found in scripts/xrdp_patch.patch.
 
