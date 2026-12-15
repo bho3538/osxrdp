@@ -6,15 +6,16 @@
    <img width="57" height="32" alt="" src="https://github.com/user-attachments/assets/32986ee7-c80a-4c9c-ae45-552cca2918f8" />
 4. 'Permission Status' 옆의 'Check' 버튼을 누르십시오. \
    <img width="633" height="450" alt="" src="https://github.com/user-attachments/assets/79fb7110-7d3f-4859-bec1-1151e4e431b5" />
-6. 'Accessibility Permission' 옆의 Refresh 버튼을 눌러 접근성 권한을 부여하십시오. \
+5. 'Accessibility Permission' 옆의 Refresh 버튼을 눌러 접근성 권한을 부여하십시오.
+   macOS 27.3 이상에서는 [이 문서](acc_mac273_ko.md) 를 따르십시오.
    <img width="573" height="293" alt="" src="https://github.com/user-attachments/assets/bbf6e040-e59d-4058-9df0-73af3788778c" />
-8. 'Screen Record Permission' 옆의 Refresh 버튼을 눌러 화면 녹화 권한을 부여하십시오. \
+6. 'Screen Record Permission' 옆의 Refresh 버튼을 눌러 화면 녹화 권한을 부여하십시오. \
    이 때 '종료 후 다시시작' 팝업이 뜬 경우 '나중에' 를 선택하십시오. \
    <img width="573" height="293" alt="" src="https://github.com/user-attachments/assets/a3d9e3f6-edfc-4d09-8fc1-ca92bc8e8c11" />
-10. 'Restart' 버튼을 눌러 앱을 다시 시작하십시오.
-11. 다음과 같이 'Remote connection status' 가 running 으로 뜨면 원격 접속이 활성화된 상태입나디. \
+7. 'Restart' 버튼을 눌러 앱을 다시 시작하십시오.
+8. 다음과 같이 'Remote connection status' 가 running 으로 뜨면 원격 접속이 활성화된 상태입나디. \
     <img width="633" height="450" alt="" src="https://github.com/user-attachments/assets/19f94d60-3886-46d4-aeba-4f714a4e0084" />
-13. 원격 접속 계정명과 암호는 macOS 계정명과 암호를 사용하십시오.
+9. 원격 접속 계정명과 암호는 macOS 계정명과 암호를 사용하십시오.
 
 ## 삭제
 1. Finder를 사용하여 '응용 프로그램\osxrdp' 경로의 OSXRDPUninstaller 앱을 실행하십시오.
