@@ -6,13 +6,14 @@
    After start it, Click followed icon at top status bar and select 'Open' \
    <img width="57" height="32" alt="" src="https://github.com/user-attachments/assets/921be3bd-ffd9-40d3-b9fc-e7fd22e5aa1e" />
 4. Click the **Check** button next to **Permission Status**.
-5. Click the **Refresh** button next to **Accessibility Permission** to grant Accessibility permission.
+5. Click the **Refresh** button next to **Accessibility Permission** to grant Accessibility permission.\
+   On macOS 27.3 or later, follow [this guide](acc_mac273.md) instead.
 6. Click the **Refresh** button next to **Screen Record Permission** to grant screen recording permission.\
    If a “Quit and Relaunch” popup appears at this time, select **Later**.
 7. Click the **Restart** button to restart the app.
 8. If **Remote connection status** shows **running** as follows, remote access is enabled. \
    <img width="633" height="450" alt="" src="https://github.com/user-attachments/assets/b7bd3a0a-b699-4980-bb52-9f7422b8586b" />
-10. Use your macOS account name and password as the remote access account name and password.
+9. Use your macOS account name and password as the remote access account name and password.
 
 ## Uninstall
 
