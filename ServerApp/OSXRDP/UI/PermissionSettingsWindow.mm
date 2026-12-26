@@ -45,8 +45,16 @@
 
 - (IBAction)accPermBtnClicked:(id)sender {
     if (PermissionCheckUtils::HasAccPermission() == false) {
-        PermissionCheckUtils::ResetAccPermission();
-        PermissionCheckUtils::ShowAccPermissionRequestDialog();
+        if (@available(macOS 27.3, *)) {
+            // macOS 27.3 이상에서는 더이상 이 방법이 작동하지 않음
+            // 사용자가 직접 시스템 앱 오버라이드에 앱을 추가해야함
+            NSURL *url = [NSURL URLWithString: @"x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility"];
+            [[NSWorkspace sharedWorkspace] openURL:url];
+        }
+        else {
+            PermissionCheckUtils::ResetAccPermission();
+            PermissionCheckUtils::ShowAccPermissionRequestDialog();
+        }
     }
     else {
         // update btn color

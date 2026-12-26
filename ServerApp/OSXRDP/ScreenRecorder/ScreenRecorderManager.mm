@@ -329,10 +329,14 @@ bool ScreenRecorderManager::CreateRecordShm(int recordIdx) {
     const int width = GetMonitorRecordWidth(recordIdx);
     const int height = GetMonitorRecordHeight(recordIdx);
 
-    // todo : format 마다 정확한 크기 설정하기
+    // NV12 packed는 행 패딩 없이 Y 한 면과 절반 크기의 UV 면을 저장한다.
+    const size_t pixels = (size_t)width * height;
+    const size_t payloadSize = _recordParams.recordFormat == OSXRDP_RECORDFORMAT_NV12_PACKED
+                             ? pixels + pixels / 2 : pixels * 5;
+
     // slot 은 osxup 이 mmap하여 xrdp 에 넘길 수 있도록 offset 과 stride 를 page 정렬한다.
     const int dataOffset = (int)((sizeof(screenrecord_shm_t) + OSXRDP_SHM_ALIGN - 1) & ~(size_t)(OSXRDP_SHM_ALIGN - 1));
-    const int rawDataSize = (int)((OSXRDP_SLOT_DATA_OFFSET + (size_t)width * height * 5 + OSXRDP_SHM_ALIGN - 1) & ~(size_t)(OSXRDP_SHM_ALIGN - 1));
+    const int rawDataSize = (int)((OSXRDP_SLOT_DATA_OFFSET + payloadSize + OSXRDP_SHM_ALIGN - 1) & ~(size_t)(OSXRDP_SHM_ALIGN - 1));
     const size_t totalSize = (size_t)dataOffset + (size_t)rawDataSize * FRAME_SLOTS;
     
     char shm_name[512];
@@ -934,6 +938,12 @@ void ScreenRecorderManager::HandleNV12PackedRecordData(void* pixelBuffer, const 
     if (recorder->AcquireFrameSlot(&recordInfo, &slot, &screenrecord_data, &writePos, displayIdx) == false) {
         recorder->AddPendingDirtyFromPixelBuffer(displayIdx, pixelBuffer, dirtyRects, dirtyRectsCnt);
         recorder->SendNeedPaintMsg(displayIdx);
+        return;
+    }
+
+    if (CVPixelBufferGetWidth((CVPixelBufferRef)pixelBuffer) != (size_t)recordInfo->width ||
+        CVPixelBufferGetHeight((CVPixelBufferRef)pixelBuffer) != (size_t)recordInfo->height) {
+        recorder->_pendingDirtyFull[displayIdx] = true;
         return;
     }
 
